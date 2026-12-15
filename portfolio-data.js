@@ -99,7 +99,7 @@ const PORTFOLIO_DATA = {
       "yearLabel": "2026 — GAME EDUKASI",
       "categories": "game",
       "title": "Coba Pikirin!",
-      "shortDesc": "Game asah otak dan puzzle edukatif interaktif yang melatih logika dan ketelitian pemain melalui penyusunan gambar bertahap.",
+      "shortDesc": "Game edukasi bergenre puzzle (brain teaser) yang menghadirkan tiga tantangan untuk mengasah kemampuan bahasa, berhitung, dan logika.",
       "tags": [
         "Game Dev",
         "Construct 3",
@@ -108,8 +108,8 @@ const PORTFOLIO_DATA = {
       ],
       "modalMeta": "2026 - GAME DEVELOPMENT",
       "image": "https://i.ibb.co.com/kVrLsYH2/Frame-3.png",
-      "challenge": "Membangun game puzzle edukasi untuk anak TK hingga SD dengan gameplay yang mudah dipahami, visual menarik, serta tingkat kesulitan yang meningkat secara bertahap.",
-      "solution": "Mengembangkan game puzzle interaktif menggunakan Construct 3, menghadirkan sistem penyusunan potongan gambar flora dan fauna, 3 level bertahap, fitur audio, popup informasi, serta sistem unlock level untuk meningkatkan pengalaman belajar pemain.",
+      "challenge": "Merancang game edukasi dengan tiga mode berbeda yang memiliki mekanik, topik, dan tingkat kesulitan masing-masing, sekaligus menjaga pengalaman bermain tetap mudah dipahami.",
+      "solution": "Mengembangkan tiga mode permainan dengan sistem level bertahap, nyawa, hint, serta penjelasan jawaban benar atau salah. Setiap mode dirancang untuk melatih kemampuan bahasa, berhitung, dan logika.",
       "projectLink": "https://itch.io"
     },
     {
