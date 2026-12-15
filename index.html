@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Reihan Suhirman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#F7F6F2',
+            ink: '#141413',
+            muted: '#6E6D68',
+            line: '#E4E2DC',
+            accent: '#D94E1F',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F6F2;
+      color: #141413;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection {
+      background-color: #141413;
+      color: #F7F6F2;
+    }
+    .project-row:hover .project-arrow {
+      transform: translate(4px, -4px);
+    }
+    .project-row:hover .project-title {
+      color: #D94E1F;
+    }
+    .project-row:hover .project-thumb {
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-ink selection:text-paper">
+
+  <!-- Toast Notification untuk Salin Email -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-ink text-paper px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 text-sm font-mono">
+      <span class="w-2 h-2 rounded-full bg-accent"></span>
+      <span>Email disalin ke clipboard</span>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="font-mono text-xs uppercase tracking-widest font-medium flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        <span id="brand-name">REIHAN</span>
+      </a>
+      <nav class="flex items-center gap-6 sm:gap-8 text-sm text-muted">
+        <a href="#karya" class="hover:text-ink transition-colors">Karya</a>
+        <a href="#tentang" class="hover:text-ink transition-colors">Profil</a>
+        <a href="#sertifikat" class="hover:text-ink transition-colors">Sertifikat</a>
+        <a href="#kontak" class="hover:text-ink transition-colors">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 sm:px-8">
+
+    <!-- Hero Section (Ringkas & Langsung ke Inti) -->
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-line">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8 text-xs font-mono uppercase tracking-wider text-muted">
+        <span id="hero-role-tag">SMK • GAME DEV, DESAIN & WEB</span>
+        <span id="local-time">WIB — 00:00</span>
+      </div>
+
+      <h1 id="hero-title" class="font-serif text-5xl sm:text-7xl md:text-[5.25rem] leading-[1.04] tracking-tight font-normal text-ink max-w-4xl">
+        Merancang <span class="italic text-accent">game</span>, visual grafis, dan website fungsional.
+      </h1>
+
+      <div class="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <p id="hero-subtitle" class="text-base text-muted max-w-md">
+          Portofolio pilihan Reihan. Terbuka untuk PKL & kolaborasi kreatif.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#karya" class="px-5 py-3 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-neutral-800 transition-colors">
+            Lihat Karya ↓
+          </a>
+          <button onclick="copyEmail()" class="px-5 py-3 border border-line bg-white/60 text-ink text-sm font-medium rounded-lg hover:border-ink transition-colors">
+            Salin Email
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Works Section -->
+    <section id="karya" class="py-20 sm:py-28 border-b border-line">
+      <div class="flex items-baseline justify-between mb-12">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-muted">01 / KARYA & PROYEK PILIHAN</h2>
+        <span id="project-count" class="font-mono text-xs text-muted">04 PROYEK</span>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-10" id="filter-container">
+        <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-md text-xs font-mono bg-ink text-paper transition-colors">SEMUA</button>
+        <button data-filter="game" class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-mono border border-line text-muted hover:text-ink transition-colors">GAME DEV</button>
+        <button data-filter="design" class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-mono border border-line text-muted hover:text-ink transition-colors">DESAIN GRAFIS</button>
+        <button data-filter="web" class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-mono border border-line text-muted hover:text-ink transition-colors">WEB DEV</button>
+      </div>
+
+      <!-- Editorial Project List (Dirender otomatis dari portfolio-data.js) -->
+      <div class="divide-y divide-line border-t border-b border-line" id="project-list"></div>
+    </section>
+
+    <!-- About & Experience Section -->
+    <section id="tentang" class="py-20 sm:py-28 border-b border-line">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+        <div class="md:col-span-4">
+          <h2 class="font-mono text-xs uppercase tracking-widest text-muted mb-4">02 / TENTANG SAYA</h2>
+          <div class="aspect-[4/5] w-full rounded-xl overflow-hidden bg-neutral-200 border border-line">
+            <img 
+              id="about-photo"
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" 
+              onerror="this.src='https://placehold.co/600x750/E4E2DC/141413?text=Foto+Profil'"
+              alt="Potret Profil" 
+              class="w-full h-full object-cover grayscale contrast-110"
+            />
+          </div>
+        </div>
+
+        <div class="md:col-span-8 flex flex-col justify-between">
+          <div>
+            <p id="about-headline" class="font-serif text-3xl sm:text-4xl leading-snug text-ink mb-6"></p>
+            <p id="about-bio" class="text-muted leading-relaxed mb-8"></p>
+
+            <!-- Skills / Tools Grid (Dirender otomatis) -->
+            <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 pt-6 border-t border-line"></div>
+          </div>
+
+          <!-- Education & Activities Table (Dirender otomatis) -->
+          <div>
+            <h3 class="font-mono text-xs uppercase tracking-widest text-muted mb-4">PENDIDIKAN & AKTIVITAS</h3>
+            <div id="education-list" class="divide-y divide-line border-t border-b border-line text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="sertifikat" class="py-20 sm:py-28 border-b border-line">
+      <div class="flex items-baseline justify-between mb-12">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-muted">03 / KUMPULAN SERTIFIKAT</h2>
+        <span id="cert-count" class="font-mono text-xs text-muted">04 SERTIFIKAT</span>
+      </div>
+
+      <!-- Daftar Sertifikat (Dirender otomatis dari portfolio-data.js) -->
+      <div id="certificate-list" class="divide-y divide-line border-t border-b border-line"></div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="kontak" class="py-20 sm:py-28">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
+        <div class="md:col-span-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-muted mb-4">04 / KONTAK & KOLABORASI</p>
+          <h2 id="contact-heading" class="font-serif text-4xl sm:text-6xl text-ink leading-tight mb-8"></h2>
+          <div class="flex flex-wrap items-center gap-4">
+            <a id="contact-email-link" href="mailto:reihan.smk@email.id" class="inline-flex items-center gap-2 px-6 py-3.5 bg-ink text-paper text-sm font-medium rounded-lg hover:bg-accent transition-colors">
+              <span id="contact-email-text">reihan.smk@email.id</span>
+              <span>↗</span>
+            </a>
+            <button onclick="copyEmail()" class="px-5 py-3.5 border border-line rounded-lg text-sm font-mono hover:border-ink transition-colors">
+              SALIN ALAMAT
+            </button>
+          </div>
+        </div>
+
+        <div id="social-links" class="md:col-span-4 flex flex-col md:items-end gap-3 text-sm font-mono text-muted"></div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Case Study Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/40 backdrop-blur-sm">
+    <div class="bg-paper border border-line rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-line pb-4 mb-6">
+        <span id="modal-meta" class="font-mono text-xs uppercase tracking-wider text-muted"></span>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-sm hover:bg-ink hover:text-paper transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl text-ink mb-4"></h3>
+      
+      <div class="aspect-video w-full rounded-xl overflow-hidden border border-line bg-white mb-6">
+        <img id="modal-img" src="" alt="Preview Proyek" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="space-y-4 text-sm sm:text-base text-muted leading-relaxed">
+        <div>
+          <h4 class="font-mono text-xs uppercase text-ink mb-1">TANTANGAN</h4>
+          <p id="modal-challenge"></p>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase text-ink mb-1">SOLUSI & HASIL</h4>
+          <p id="modal-solution"></p>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4">
+        <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-4">
+          <a id="modal-ext-link" href="#" target="_blank" class="hidden text-xs font-mono px-3.5 py-2 bg-ink text-paper rounded hover:bg-accent transition-colors">
+            BUKA PROYEK ↗
+          </a>
+          <button onclick="closeModal()" class="text-xs font-mono underline hover:text-accent">TUTUP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Preview Modal -->
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/40 backdrop-blur-sm">
+    <div class="bg-paper border border-line rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-line pb-4 mb-6">
+        <span id="cert-modal-meta" class="font-mono text-xs uppercase tracking-wider text-muted"></span>
+        <button onclick="closeCertModal()" class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-sm hover:bg-ink hover:text-paper transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <h3 id="cert-modal-title" class="font-serif text-2xl sm:text-3xl text-ink mb-2"></h3>
+      <p id="cert-modal-issuer" class="text-sm text-muted mb-6"></p>
+
+      <div class="aspect-[3/2] w-full rounded-xl overflow-hidden border border-line bg-white mb-6">
+        <img id="cert-modal-img" src="" alt="Preview Sertifikat" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4">
+        <span id="cert-modal-id" class="font-mono text-xs text-muted"></span>
+        <div class="flex items-center gap-4">
+          <a id="cert-modal-verify" href="#" target="_blank" class="hidden text-xs font-mono px-3.5 py-2 bg-ink text-paper rounded hover:bg-accent transition-colors">
+            VERIFIKASI ↗
+          </a>
+          <button onclick="closeCertModal()" class="text-xs font-mono underline hover:text-accent">TUTUP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Memuat file konfigurasi data terpisah -->
+  <script src="portfolio-data.js"></script>
+
+  <script>
+    // Data cadangan (fallback) jika preview dijalankan terpisah tanpa file portfolio-data.js
+    const DEFAULT_PORTFOLIO_DATA = {
+      profile: {
+        brandName: "REIHAN SUHIRMAN",
+        fullName: "Reihan Suhirman",
+        roleTag: "GAME DEV - WEB DEV - DESIGN GRAFIS",
+        email: "reihan.smk@email.id",
+        city: "NGANJUK, INDONESIA",
+        heroTitleBefore: "Merancang ",
+        heroTitleHighlight: "game",
+        heroTitleAfter: ", visual grafis, dan website fungsional.",
+        heroSubtitle: "Portofolio pilihan Reihan Suhirman. Terbuka untuk PKL & kolaborasi kreatif."
+      },
+      about: {
+        photoUrl: "https://i.ibb.co.com/SXsDvjS4/Gemini-Generated-Image-md4q09md4q09md4q.jpg",
+        headline: "Berawal dari rasa penasaran bagaimana sebuah game dimainkan dan bagaimana poster bercerita, saya belajar membangun keduanya dari nol.",
+        bio: "Sebagai siswa SMK Negeri 2 Nganjuk jurusan PPLG yang mendalami lintas disiplin—mulai dari merancang mekanik game di Unity/Construct 3, menyusun layout grafis, hingga mengembangkan website—saya terbiasa beradaptasi cepat dan menyelesaikan masalah secara mandiri maupun dalam tim.",
+        skills: [
+          { category: "GAME DEV", items: "Unity (C#), Scratch, Construct 3" },
+          { category: "DESAIN GRAFIS", items: "Figma, Adobe Illustrator, CorelDraw, Canva" },
+          { category: "WEB & LAINNYA", items: "HTML/CSS, Tailwind, JavaScript, PHP/Laravel" }
+        ],
+        education: [
+          { title: "SMK Negeri 2 Nganjuk - Pengembangan Perangkat Lunak & Gim (PPLG)", year: "2025 — SEKARANG" },
+          { title: "MVP Game Jam SMK Negeri 2 Nganjuk - Game Development", year: "2026" },
+          { title: "Koordinator Divisi Kreatif & Publikasi - OSIS", year: "2026 — 2027" }
+        ]
+      },
+      certificates: [
+        {
+          id: "cert-mvp-gamejam",
+          title: "MVP Game Jam SMK Negeri 2 Nganjuk — Game Development",
+          issuer: "SMK Negeri 2 Nganjuk",
+          year: "2026",
+          credentialId: "MVP-GJ-2026",
+          image: "https://placehold.co/900x600/141413/F7F6F2?text=Sertifikat+MVP+Game+Jam+SMKN+2+Nganjuk",
+          verifyUrl: ""
+        },
+        {
+          id: "cert-web",
+          title: "Sertifikat Kompetensi Dasar Web Development (HTML, CSS, JS)",
+          issuer: "Kompetensi Keahlian PPLG",
+          year: "2026",
+          credentialId: "PPLG-WEB-2026",
+          image: "https://placehold.co/900x600/EBE9E2/141413?text=Sertifikat+Web+Development+2026",
+          verifyUrl: ""
+        }
+      ],
+      projects: [
+        {
+          id: "Merana",
+          yearLabel: "2026 — GAME EDUKASI",
+          categories: "game",
+          title: "Merana Puzzle",
+          shortDesc: "Merana puzzle adalah game edukatif dimana pengguna/player akan diberikan materi singkat mengenai gambar yang akan disusun agar bisa menyusun potongan gambar agar menjadi gambar utuh.",
+          tags: ["Game Dev", "Construct 3", "Adobe Illustrator", "CorelDraw"],
+          modalMeta: "2026 - GAME DEVELOPMENT",
+          image: "https://i.ibb.co.com/QvQCyCv6/cover.png",
+          challenge: "Membangun game puzzle edukasi untuk anak TK hingga SD dengan gameplay yang mudah dipahami, visual menarik, serta tingkat kesulitan yang meningkat secara bertahap.",
+          solution: "Mengembangkan game puzzle interaktif menggunakan Construct 3, menghadirkan sistem penyusunan potongan gambar flora dan fauna, 3 level bertahap, fitur audio, popup informasi, serta sistem unlock level untuk meningkatkan pengalaman belajar pemain.",
+          projectLink: "https://itch.io"
+        },
+        {
+          id: "AsahOtak",
+          yearLabel: "2026 — GAME EDUKASI",
+          categories: "game",
+          title: "Coba Pikirin!",
+          shortDesc: "Game asah otak dan puzzle edukatif interaktif yang melatih logika dan ketelitian pemain melalui penyusunan gambar bertahap.",
+          tags: ["Game Dev", "Construct 3", "Figma", "CorelDraw"],
+          modalMeta: "2026 - GAME DEVELOPMENT",
+          image: "https://i.ibb.co.com/kVrLsYH2/Frame-3.png",
+          challenge: "Membangun game puzzle edukasi untuk anak TK hingga SD dengan gameplay yang mudah dipahami, visual menarik, serta tingkat kesulitan yang meningkat secara bertahap.",
+          solution: "Mengembangkan game puzzle interaktif menggunakan Construct 3, menghadirkan sistem penyusunan potongan gambar flora dan fauna, 3 level bertahap, fitur audio, popup informasi, serta sistem unlock level untuk meningkatkan pengalaman belajar pemain.",
+          projectLink: "https://itch.io"
+        },
+        {
+          id: "flapybird",
+          yearLabel: "2026 — GAME JAM",
+          categories: "game",
+          title: "Flapy Bird",
+          shortDesc: "Flappy Bird adalah game edukasi yang menggabungkan mekanik arcade dan puzzle. Pemain mengendalikan seekor burung untuk melewati berbagai rintangan dan menyentuh buku yang berisi tantangan menyusun huruf serta mengenal nama-nama buah.",
+          tags: ["Game Dev", "Construct 3", "Adobe Illustrator", "CorelDraw"],
+          modalMeta: "2026 - GAME DEVELOPMENT / GAME JAM",
+          image: "https://i.ibb.co.com/tMP1b9SR/Screenshot-2026-11-21-135623.png",
+          challenge: "Mengembangkan game dalam waktu 1 hari, dengan perubahan konsep secara total setelah konsep awal tidak disetujui panitia karena tidak sesuai kategori Game Jam.",
+          solution: "Menggabungkan mekanik Flappy Bird bergenre arcade dengan puzzle edukasi menyusun huruf, hingga menghasilkan game edukatif dengan Mode Belajar dan Mode Bermain yang berhasil diselesaikan dalam waktu Game Jam.",
+          projectLink: "https://itch.io"
+        },
+        {
+          id: "pengelola",
+          yearLabel: "2026 — WEB APP",
+          categories: "web",
+          title: "E-CUAN",
+          shortDesc: "E-Cuan adalah aplikasi pengelolaan keuangan yang membantu pengguna mencatat pemasukan dan pengeluaran, memantau saldo, serta mengelola riwayat transaksi secara praktis dan terstruktur.",
+          tags: ["Web Dev", "HTML", "CSS", "JAVASCRIPT"],
+          modalMeta: "2026 - WEB DEVELOPMENT",
+          image: "https://i.ibb.co.com/twYdPPS4/image.png",
+          challenge: "Membangun aplikasi pengelolaan keuangan yang memudahkan pengguna mencatat pemasukan dan pengeluaran, memantau kondisi keuangan, serta menyimpan riwayat transaksi secara terstruktur.",
+          solution: "Mengembangkan aplikasi pencatatan keuangan dengan fitur CRUD transaksi, pengelompokan pemasukan dan pengeluaran, perhitungan saldo otomatis, riwayat transaksi, serta ekspor laporan keuangan untuk membantu pengguna mengelola keuangan dengan lebih praktis.",
+          projectLink: "https://github.com"
+        },
+        {
+          id: "countdown",
+          yearLabel: "2026 — WEB APP",
+          categories: "web",
+          title: "COUNTDOWN TIMER",
+          shortDesc: "Countdown Timer adalah website pengatur waktu mundur yang dirancang untuk mendukung kegiatan sekolah, seperti debat dan perlombaan, dengan tampilan waktu yang jelas serta pengelolaan durasi yang praktis.",
+          tags: ["Web Dev", "HTML", "CSS", "JAVASCRIPT"],
+          modalMeta: "2026 - WEB DEVELOPMENT",
+          image: "https://i.ibb.co.com/V0kJvkFs/image.png",
+          challenge: "Menyediakan sistem pengatur waktu yang mudah digunakan, akurat, dan dapat membantu panitia menjaga ketepatan durasi setiap sesi perlombaan.",
+          solution: "Mengembangkan aplikasi countdown timer dengan kontrol waktu yang praktis, tampilan durasi yang mudah dibaca, serta fitur pengaturan waktu sesuai kebutuhan berbagai jenis kegiatan sekolah.",
+          projectLink: "https://github.com"
+        },
+        {
+          id: "websitekita",
+          yearLabel: "2026 — WEB APP",
+          categories: "web",
+          title: "Gallery Kenangan",
+          shortDesc: "Aku Dan Kamu adalah personal memory website yang dirancang sebagai ruang digital untuk mengabadikan perjalanan, cerita, foto, dan momen spesial melalui dokumentasi interaktif.",
+          tags: ["Web Dev", "HTML", "CSS", "JAVASCRIPT"],
+          modalMeta: "2026 - WEB DEVELOPMENT",
+          image: "https://i.ibb.co.com/h1h6PhGv/image.png",
+          challenge: "Menciptakan website personal yang mampu mengabadikan perjalanan dan kenangan bersama dalam satu platform digital yang menarik, personal, dan mudah diakses.",
+          solution: "Mengembangkan personal memory website dengan fitur profil, galeri foto, dokumentasi momen berdasarkan tanggal, serta recap berbagai pengalaman bersama melalui tampilan interaktif dan responsif.",
+          projectLink: "https://github.com"
+        }
+      ],
+      contact: {
+        heading: "Terbuka untuk kesempatan PKL, kolaborasi game, atau proyek desain.",
+        copyrightYear: "2026",
+        socials: [
+          { name: "ITCH.IO (GAME)", url: "https://itch.io" },
+          { name: "GITHUB", url: "https://github.com" },
+          { name: "BEHANCE", url: "https://behance.net" }
+        ]
+      }
+    };
+
+    // Gunakan PORTFOLIO_DATA dari portfolio-data.js jika tersedia, jika tidak gunakan data cadangan
+    const activeData = (typeof PORTFOLIO_DATA !== 'undefined') ? PORTFOLIO_DATA : DEFAULT_PORTFOLIO_DATA;
+
+    // Render Seluruh Konten
+    function renderPortfolio() {
+      const { profile, about, certificates = [], projects, contact } = activeData;
+
+      // 1. Update Header & Hero
+      document.title = `Portofolio ${profile.fullName}`;
+      document.getElementById('brand-name').textContent = profile.brandName;
+      document.getElementById('hero-role-tag').textContent = profile.roleTag;
+      document.getElementById('hero-title').innerHTML = `${profile.heroTitleBefore}<span class="italic text-accent">${profile.heroTitleHighlight}</span>${profile.heroTitleAfter}`;
+      document.getElementById('hero-subtitle').textContent = profile.heroSubtitle;
+
+      // 2. Update Daftar Karya (dengan gambar thumbnail di setiap karya)
+      document.getElementById('project-count').textContent = `${String(projects.length).padStart(2, '0')} PROYEK`;
+      const projectList = document.getElementById('project-list');
+      projectList.innerHTML = projects.map(p => `
+        <article class="project-row group py-8 sm:py-10 cursor-pointer transition-colors" data-category="${p.categories}" onclick="openModal('${p.id}')">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+            <div class="md:col-span-4">
+              <div class="aspect-video w-full rounded-lg overflow-hidden border border-line bg-white">
+                <img 
+                  src="${p.image}" 
+                  onerror="this.src='https://placehold.co/900x500/E4E2DC/141413?text=Preview+Karya'" 
+                  alt="${p.title}" 
+                  class="project-thumb w-full h-full object-cover transition-transform duration-500 ease-out"
+                />
+              </div>
+            </div>
+            <div class="md:col-span-7">
+              <div class="font-mono text-xs text-muted mb-2">${p.yearLabel}</div>
+              <h3 class="project-title font-serif text-3xl sm:text-4xl text-ink transition-colors mb-2">${p.title}</h3>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">${p.shortDesc}</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                ${p.tags.map(tag => `<span class="px-2.5 py-1 text-[11px] font-mono bg-white border border-line rounded">${tag}</span>`).join('')}
+              </div>
+            </div>
+            <div class="md:col-span-1 flex md:justify-end items-center">
+              <span class="project-arrow inline-block font-mono text-lg text-ink transition-transform duration-300">↗</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // 3. Update Tentang Saya, Keahlian & Pendidikan
+      document.getElementById('about-photo').src = about.photoUrl;
+      document.getElementById('about-headline').textContent = about.headline;
+      document.getElementById('about-bio').textContent = about.bio;
+
+      document.getElementById('skills-grid').innerHTML = about.skills.map(s => `
+        <div>
+          <h3 class="font-mono text-xs text-ink font-medium mb-2">${s.category}</h3>
+          <p class="text-xs text-muted leading-relaxed">${s.items}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('education-list').innerHTML = about.education.map(e => `
+        <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+          <span class="font-medium text-ink">${e.title}</span>
+          <span class="text-muted font-mono text-xs">${e.year}</span>
+        </div>
+      `).join('');
+
+      // 3B. Update Daftar Sertifikat
+      document.getElementById('cert-count').textContent = `${String(certificates.length).padStart(2, '0')} SERTIFIKAT`;
+      document.getElementById('certificate-list').innerHTML = certificates.map((c, idx) => `
+        <div class="project-row group py-6 sm:py-8 cursor-pointer transition-colors" onclick="openCertModal('${c.id}')">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center">
+            <div class="md:col-span-3">
+              <div class="aspect-[3/2] w-full rounded-lg overflow-hidden border border-line bg-white">
+                <img 
+                  src="${c.image}" 
+                  onerror="this.src='https://placehold.co/900x600/E4E2DC/141413?text=Sertifikat'" 
+                  alt="${c.title}" 
+                  class="project-thumb w-full h-full object-cover transition-transform duration-500 ease-out"
+                />
+              </div>
+            </div>
+            <div class="md:col-span-6">
+              <div class="font-mono text-xs text-muted mb-1.5">
+                ${String(idx + 1).padStart(2, '0')} / ${c.year}
+              </div>
+              <h3 class="project-title font-medium text-base sm:text-lg text-ink transition-colors">${c.title}</h3>
+              <p class="text-xs sm:text-sm text-muted mt-1">${c.issuer}</p>
+            </div>
+            <div class="md:col-span-2 font-mono text-xs text-muted">
+              ${c.credentialId ? `ID: ${c.credentialId}` : ''}
+            </div>
+            <div class="md:col-span-1 flex md:justify-end items-center">
+              <span class="project-arrow inline-block font-mono text-base text-ink transition-transform duration-300" title="Lihat Sertifikat">↗</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // 4. Update Kontak & Footer
+      document.getElementById('contact-heading').textContent = contact.heading;
+      document.getElementById('contact-email-link').href = `mailto:${profile.email}`;
+      document.getElementById('contact-email-text').textContent = profile.email;
+
+      const socialsHtml = contact.socials.map(s => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">${s.name} ↗</a>
+      `).join('');
+      document.getElementById('social-links').innerHTML = socialsHtml + `
+        <span class="text-xs pt-4">© ${contact.copyrightYear} ${profile.fullName}</span>
+      `;
+    }
+
+    // Jam Lokal Real-time
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Asia/Jakarta'
+      });
+      const city = activeData?.profile?.city || 'INDONESIA';
+      const el = document.getElementById('local-time');
+      if (el) el.textContent = `${city} — ${timeStr} WIB`;
+    }
+
+    // Inisialisasi Halaman & Filter
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPortfolio();
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-ink', 'text-paper');
+            b.classList.add('border', 'border-line', 'text-muted');
+          });
+          btn.classList.add('bg-ink', 'text-paper');
+          btn.classList.remove('border', 'border-line', 'text-muted');
+
+          const filter = btn.getAttribute('data-filter');
+          const projectItems = document.querySelectorAll('#project-list article');
+          projectItems.forEach(item => {
+            const categories = item.getAttribute('data-category');
+            if (filter === 'all' || categories.includes(filter)) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+
+    // Modal Studi Kasus
+    const modal = document.getElementById('project-modal');
+    function openModal(id) {
+      const data = activeData.projects.find(p => p.id === id);
+      if (!data) return;
+
+      document.getElementById('modal-meta').textContent = data.modalMeta;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-img').src = data.image;
+      document.getElementById('modal-challenge').textContent = data.challenge;
+      document.getElementById('modal-solution').textContent = data.solution;
+
+      const extLink = document.getElementById('modal-ext-link');
+      if (data.projectLink && data.projectLink.trim() !== '') {
+        extLink.href = data.projectLink;
+        extLink.classList.remove('hidden');
+      } else {
+        extLink.classList.add('hidden');
+      }
+
+      const tagsContainer = document.getElementById('modal-tags');
+      tagsContainer.innerHTML = data.tags
+        .map(tag => `<span class="px-2.5 py-1 text-[11px] font-mono bg-white border border-line rounded">${tag}</span>`)
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) closeModal();
+        if (!certModal.classList.contains('hidden')) closeCertModal();
+      }
+    });
+
+    // Modal Preview Sertifikat
+    const certModal = document.getElementById('cert-modal');
+    function openCertModal(id) {
+      const cert = (activeData.certificates || []).find(c => c.id === id);
+      if (!cert) return;
+
+      document.getElementById('cert-modal-meta').textContent = `SERTIFIKAT • ${cert.year}`;
+      document.getElementById('cert-modal-title').textContent = cert.title;
+      document.getElementById('cert-modal-issuer').textContent = `Diterbitkan oleh: ${cert.issuer}`;
+      document.getElementById('cert-modal-img').src = cert.image;
+      document.getElementById('cert-modal-id').textContent = cert.credentialId ? `NO. KREDENSIAL: ${cert.credentialId}` : '';
+
+      const verifyLink = document.getElementById('cert-modal-verify');
+      if (cert.verifyUrl && cert.verifyUrl.trim() !== '') {
+        verifyLink.href = cert.verifyUrl;
+        verifyLink.classList.remove('hidden');
+      } else {
+        verifyLink.classList.add('hidden');
+      }
+
+      certModal.classList.remove('hidden');
+      certModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertModal() {
+      certModal.classList.add('hidden');
+      certModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    certModal.addEventListener('click', (e) => {
+      if (e.target === certModal) closeCertModal();
+    });
+
+    // Salin Email ke Clipboard
+    function copyEmail() {
+      const email = activeData.profile.email;
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      showToast("Email disalin ke clipboard");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.querySelector('span:last-child').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // Fungsi Generator Paket ZIP Lengkap (index.html + portfolio-data.js + README.txt)
+    async function downloadPortfolioZip() {
+      try {
+        if (typeof JSZip === 'undefined') {
+          showToast("Memuat library ZIP, coba sebentar lagi...");
+          return;
+        }
+
+        showToast("Menyiapkan paket ZIP...");
+        const zip = new JSZip();
+
+        // 1. Buat file portfolio-data.js dari data aktif saat ini
+        const dataJsContent = `/**
+ * ============================================================================
+ * FILE KONFIGURASI DATA PORTOFOLIO (MUDAH DIEDIT)
+ * ============================================================================
+ * Panduan Singkat:
+ * 1. Ubah teks di dalam tanda kutip ('...' atau "...") sesuai data dirimu.
+ * 2. Untuk menambah karya baru, cukup salin (copy-paste) salah satu blok 
+ *    di dalam bagian projects: [ ... ] dan ubah isinya.
+ * 3. Jangan hapus tanda koma (,) di akhir setiap baris properti.
+ * ============================================================================
+ */
+
+const PORTFOLIO_DATA = ${JSON.stringify(activeData, null, 2)};
+`;
+
+        // 2. Ambil kode HTML lengkap halaman ini dan bersihkan skrip injeksi preview
+        const docClone = document.documentElement.cloneNode(true);
+        docClone.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
+        const zipBtn = docClone.querySelector('button[onclick="downloadPortfolioZip()"]');
+        if (zipBtn) zipBtn.remove();
+
+        // Kosongkan kontainer dinamis agar dirender ulang dengan bersih dari portfolio-data.js
+        const dynamicIds = ['project-list', 'skills-grid', 'education-list', 'certificate-list', 'social-links'];
+        dynamicIds.forEach(id => {
+          const el = docClone.querySelector(`#${id}`);
+          if (el) el.innerHTML = '';
+        });
+
+        const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
+
+        // 3. Buat panduan singkat README.txt
+        const readmeContent = `PANDUAN EDIT PORTOFOLIO SMK
+===========================
+
+Struktur File:
+1. index.html          -> Tampilan & desain utama website (tidak perlu diubah).
+2. portfolio-data.js   -> Tempat mengubah nama, bio, keahlian, link, dan menambah karya.
+
+Cara Mengedit Isi Website:
+- Klik kanan pada file "portfolio-data.js" -> Open with Notepad / VS Code.
+- Ubah teks di dalam tanda kutip sesuai data kamu, lalu Save (Ctrl+S).
+- Buka file "index.html" di browser (Chrome/Edge) untuk melihat hasilnya.
+
+Cara Menambah Karya Baru:
+- Buka "portfolio-data.js", cari bagian "projects": [ ... ]
+- Copy salah satu blok { ... } proyek yang sudah ada, paste di bawahnya (pisahkan dengan tanda koma), lalu ganti judul, kategori ("game", "design", atau "web"), dan deskripsinya.
+`;
+
+        zip.file("index.html", htmlContent);
+        zip.file("portfolio-data.js", dataJsContent);
+        zip.file("README.txt", readmeContent);
+
+        const blob = await zip.generateAsync({ type: "blob" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "portfolio-smk-lengkap.zip";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast("Berhasil mengunduh portfolio-smk-lengkap.zip!");
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal membuat file ZIP.");
+      }
+    }
+  </script>
+</body>
+</html>
