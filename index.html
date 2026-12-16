@@ -4,9 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Reihan Suhirman</title>
+  <meta id="meta-desc" name="description" content="Portofolio pilihan Reihan Suhirman — Game Dev, Desain Grafis & Web Developer." />
+
+  <!-- Open Graph / Social Share Preview (WhatsApp, Discord, LinkedIn, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta id="og-title" property="og:title" content="Portofolio Reihan Suhirman" />
+  <meta id="og-desc" property="og:description" content="Merancang game, visual grafis, dan website fungsional. Terbuka untuk PKL & kolaborasi kreatif." />
+  <meta id="og-image" property="og:image" content="https://i.ibb.co.com/QvQCyCv6/cover.png" />
+
+  <!-- Twitter / X Large Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="tw-title" name="twitter:title" content="Portofolio Reihan Suhirman" />
+  <meta id="tw-desc" name="twitter:description" content="Merancang game, visual grafis, dan website fungsional. Terbuka untuk PKL & kolaborasi kreatif." />
+  <meta id="tw-image" name="twitter:image" content="https://i.ibb.co.com/QvQCyCv6/cover.png" />
+
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141413'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23F7F6F2' font-family='Georgia, serif' font-style='italic' font-size='30'%3ERS%3C/text%3E%3Ccircle cx='50' cy='16' r='4.5' fill='%23D94E1F'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -269,6 +282,8 @@
       profile: {
         brandName: "REIHAN SUHIRMAN",
         fullName: "Reihan Suhirman",
+        faviconUrl: "",
+        shareImageUrl: "https://i.ibb.co.com/QvQCyCv6/cover.png",
         roleTag: "GAME DEV - WEB DEV - DESIGN GRAFIS",
         email: "reihan.smk@email.id",
         city: "NGANJUK, INDONESIA",
@@ -410,8 +425,26 @@
     function renderPortfolio() {
       const { profile, about, certificates = [], projects, contact } = activeData;
 
-      // 1. Update Header & Hero
+      // 1. Update Header, Hero & Meta Preview
       document.title = `Portofolio ${profile.fullName}`;
+      const ogTitle = document.getElementById('og-title');
+      const twTitle = document.getElementById('tw-title');
+      const metaDesc = document.getElementById('meta-desc');
+      const ogDesc = document.getElementById('og-desc');
+      const twDesc = document.getElementById('tw-desc');
+      const ogImg = document.getElementById('og-image');
+      const twImg = document.getElementById('tw-image');
+
+      if (ogTitle) ogTitle.content = `Portofolio ${profile.fullName}`;
+      if (twTitle) twTitle.content = `Portofolio ${profile.fullName}`;
+      if (metaDesc) metaDesc.content = profile.heroSubtitle;
+      if (ogDesc) ogDesc.content = profile.heroSubtitle;
+      if (twDesc) twDesc.content = profile.heroSubtitle;
+      if (profile.shareImageUrl) {
+        if (ogImg) ogImg.content = profile.shareImageUrl;
+        if (twImg) twImg.content = profile.shareImageUrl;
+      }
+
       const faviconEl = document.getElementById('site-favicon');
       if (faviconEl && profile.faviconUrl && profile.faviconUrl.trim() !== '') {
         faviconEl.href = profile.faviconUrl;
@@ -661,87 +694,6 @@
       setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
       }, 2600);
-    }
-
-    // Fungsi Generator Paket ZIP Lengkap (index.html + portfolio-data.js + README.txt)
-    async function downloadPortfolioZip() {
-      try {
-        if (typeof JSZip === 'undefined') {
-          showToast("Memuat library ZIP, coba sebentar lagi...");
-          return;
-        }
-
-        showToast("Menyiapkan paket ZIP...");
-        const zip = new JSZip();
-
-        // 1. Buat file portfolio-data.js dari data aktif saat ini
-        const dataJsContent = `/**
- * ============================================================================
- * FILE KONFIGURASI DATA PORTOFOLIO (MUDAH DIEDIT)
- * ============================================================================
- * Panduan Singkat:
- * 1. Ubah teks di dalam tanda kutip ('...' atau "...") sesuai data dirimu.
- * 2. Untuk menambah karya baru, cukup salin (copy-paste) salah satu blok 
- *    di dalam bagian projects: [ ... ] dan ubah isinya.
- * 3. Jangan hapus tanda koma (,) di akhir setiap baris properti.
- * ============================================================================
- */
-
-const PORTFOLIO_DATA = ${JSON.stringify(activeData, null, 2)};
-`;
-
-        // 2. Ambil kode HTML lengkap halaman ini dan bersihkan skrip injeksi preview
-        const docClone = document.documentElement.cloneNode(true);
-        docClone.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
-        const zipBtn = docClone.querySelector('button[onclick="downloadPortfolioZip()"]');
-        if (zipBtn) zipBtn.remove();
-
-        // Kosongkan kontainer dinamis agar dirender ulang dengan bersih dari portfolio-data.js
-        const dynamicIds = ['project-list', 'skills-grid', 'education-list', 'certificate-list', 'social-links'];
-        dynamicIds.forEach(id => {
-          const el = docClone.querySelector(`#${id}`);
-          if (el) el.innerHTML = '';
-        });
-
-        const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
-
-        // 3. Buat panduan singkat README.txt
-        const readmeContent = `PANDUAN EDIT PORTOFOLIO SMK
-===========================
-
-Struktur File:
-1. index.html          -> Tampilan & desain utama website (tidak perlu diubah).
-2. portfolio-data.js   -> Tempat mengubah nama, bio, keahlian, link, dan menambah karya.
-
-Cara Mengedit Isi Website:
-- Klik kanan pada file "portfolio-data.js" -> Open with Notepad / VS Code.
-- Ubah teks di dalam tanda kutip sesuai data kamu, lalu Save (Ctrl+S).
-- Buka file "index.html" di browser (Chrome/Edge) untuk melihat hasilnya.
-
-Cara Menambah Karya Baru:
-- Buka "portfolio-data.js", cari bagian "projects": [ ... ]
-- Copy salah satu blok { ... } proyek yang sudah ada, paste di bawahnya (pisahkan dengan tanda koma), lalu ganti judul, kategori ("game", "design", atau "web"), dan deskripsinya.
-`;
-
-        zip.file("index.html", htmlContent);
-        zip.file("portfolio-data.js", dataJsContent);
-        zip.file("README.txt", readmeContent);
-
-        const blob = await zip.generateAsync({ type: "blob" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "portfolio-smk-lengkap.zip";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        showToast("Berhasil mengunduh portfolio-smk-lengkap.zip!");
-      } catch (err) {
-        console.error(err);
-        showToast("Gagal membuat file ZIP.");
-      }
     }
   </script>
 </body>
