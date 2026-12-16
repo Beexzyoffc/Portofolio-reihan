@@ -15,7 +15,7 @@ const PORTFOLIO_DATA = {
     "brandName": "REIHAN SUHIRMAN",
     "fullName": "Reihan Suhirman",
     "faviconUrl": "https://i.ibb.co.com/Z645Vywg/Ellipse-1.png",
-    "shareImageUrl": "https://i.ibb.co.com/w5bXXrR/Whats-App-Image-2026-12-04-at-08-23-40.jpg",
+    "shareImageUrl": "https://i.ibb.co.com/JwHn8W3y/image.png",
     "roleTag": "GAME DEV - WEB DEV - DESIGN GRAFIS",
     "email": "reihan.gamedev@gmail.com",
     "city": "NGANJUK, INDONESIA",
