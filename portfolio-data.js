@@ -79,6 +79,15 @@ const PORTFOLIO_DATA = {
       "credentialId": "ITALC-CO-2026",
       "image": "https://i.ibb.co.com/4Rkw2Ct2/Whats-App-Image-2026-12-04-at-08-24-16.jpg",
       "verifyUrl": ""
+    },
+    {
+      "id": "KBMP-DICODING-2026",
+      "title": "Kelas Belajar Dasar Manajemen Proyek",
+      "issuer": "dicoding.com",
+      "year": "2026",
+      "credentialId": "KBMP-DICODING-2026",
+      "image": "https://i.ibb.co.com/Z1fchKvL/Screenshot-2026-12-24-200046.png",
+      "verifyUrl": "https://www.dicoding.com/certificates/6RPNO7YG4X2M"
     }
   ],
   "projects": [
