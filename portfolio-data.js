@@ -221,7 +221,24 @@ const PORTFOLIO_DATA = {
       "image": "https://i.ibb.co.com/1fJPvpqq/Frame-1.png",
       "challenge": "Membuat berbagai aset visual yang menarik, konsisten, dan sesuai dengan konsep game edukasi.",
       "solution": "Merancang aset 2D dengan gaya visual yang ramah anak, warna yang harmonis, serta elemen antarmuka yang mudah dikenali dan digunakan.",
-      "projectLink": "https://www.figma.com/design/QarG4eaIISbZmx5E7NiNJe/Asset-Coba-PIkirin-?node-id=0-1&t=kgnXZMYyQ6SMEqmH-1"
+      "projectLink": "https://www.figma.com/design/QarG4eaIISbZmx5E7NiNJe/Asset-Coba-PIkirin-?node-id=40-691"
+    },
+    {
+      "id": "asset_ui",
+      "yearLabel": "2026 - DESAIN GRAFIS",
+      "categories": "design",
+      "title": "UI & Prototipe Game Coba Pikirin!",
+      "shortDesc": "Perancangan antarmuka dan prototipe game edukasi Coba Pikirin! dengan tiga mode permainan yang menggabungkan tantangan bahasa, berhitung, dan logika.",
+      "tags": [
+        "Desain Grafis",
+        "UI/UX Design",
+        "Figma"
+      ],
+      "modalMeta": "2026 - DESAIN GRAFIS",
+      "image": "https://i.ibb.co.com/rJFmWYC/Group-79.png",
+      "challenge": "Merancang antarmuka game edukasi yang menarik, mudah dipahami, serta mampu menyesuaikan kebutuhan dari tiga mode permainan dengan mekanik yang berbeda.",
+      "solution": "Membuat desain UI yang konsisten dan prototipe interaktif untuk menggambarkan alur permainan, navigasi, serta fitur utama agar pengalaman bermain lebih mudah dipahami.",
+      "projectLink": "https://www.figma.com/design/QarG4eaIISbZmx5E7NiNJe/Asset-Coba-PIkirin-?node-id=0-1"
     }
   ],
   "contact": {
