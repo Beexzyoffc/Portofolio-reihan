@@ -38,8 +38,12 @@ const PORTFOLIO_DATA = {
         "items": "Figma, Adobe Illustrator, CorelDraw, Canva"
       },
       {
-        "category": "WEB & LAINNYA",
+        "category": "WEB DEV",
         "items": "HTML/CSS, Tailwind, JavaScript, PHP/Laravel"
+      },
+      {
+        "category": "SOFT SKILLS",
+        "items": "Problem Solving, Teamwork, Communication, Time Management, Adaptability"
       }
     ],
     "education": [
