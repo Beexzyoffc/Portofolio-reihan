@@ -150,6 +150,22 @@ const PORTFOLIO_DATA = {
       "projectLink": "https://flappy-bird-game-jam.vercel.app"
     },
     {
+      "id": "flapybirdunity",
+      "yearLabel": "2026 - GAME DEVELOPMENT",
+      "categories": "game",
+      "title": "Flapy Bird",
+      "shortDesc": "Game arcade sederhana yang terinspirasi dari Flappy Bird, dikembangkan sebagai proyek pertama untuk mempelajari dan menggunakan Unity.",
+      "tags": [
+        "Game Dev",
+        "Unity",
+      ],
+      "modalMeta": "2026 - GAME DEVELOPMENT / GAME JAM",
+      "image": "https://i.ibb.co.com/tMP1b9SR/Screenshot-2026-11-21-135623.png",
+      "challenge": "Mempelajari Unity dari awal serta memahami dasar pengembangan game, mulai dari kontrol karakter, sistem fisika, hingga deteksi tabrakan.",
+      "solution": "Mengimplementasikan mekanik permainan Flappy Bird dengan kontrol karakter, rintangan, dan sistem collision sebagai penerapan dasar pengembangan game menggunakan Unity.",
+      "projectLink": "https://flapy-bird-unity-gamma.vercel.app"
+    },
+    {
       "id": "pengelola",
       "yearLabel": "2026 - WEB APP",
       "categories": "web",
