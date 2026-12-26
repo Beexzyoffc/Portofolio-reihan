@@ -43,7 +43,7 @@ const PORTFOLIO_DATA = {
       },
       {
         "category": "SOFT SKILLS",
-        "items": "Problem Solving, Teamwork, Communication, Time Management, Adaptability"
+        "items": "Pemecahan Masalah, Kerja Sama Tim, Komunikasi, Manajemen Waktu, Kemampuan Beradaptasi."
       }
     ],
     "education": [
