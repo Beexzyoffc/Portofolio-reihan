@@ -160,7 +160,7 @@ const PORTFOLIO_DATA = {
         "Unity",
       ],
       "modalMeta": "2026 - GAME DEVELOPMENT / GAME JAM",
-      "image": "https://i.ibb.co.com/tMP1b9SR/Screenshot-2026-11-21-135623.png",
+      "image": "https://i.ibb.co.com/Jw1F4GHk/image.png",
       "challenge": "Mempelajari Unity dari awal serta memahami dasar pengembangan game, mulai dari kontrol karakter, sistem fisika, hingga deteksi tabrakan.",
       "solution": "Mengimplementasikan mekanik permainan Flappy Bird dengan kontrol karakter, rintangan, dan sistem collision sebagai penerapan dasar pengembangan game menggunakan Unity.",
       "projectLink": "https://flapy-bird-unity-gamma.vercel.app"
